@@ -7,25 +7,40 @@ example = "rybryb" #rrbbyy - 32
 
 
 #get set of input
-unique = set(example)
+unique = list(set(example))
 
 #get max diff of each combo in set but start with r
 currmax = 0
-maxDist= 0 # start with 
-nextDest =""
+final= Counter(example)["r"] * 6
+print("initial final", final)
+nextDest = ""
 here = "r" 
-# need to remove r from list, WHAT IF NO R???? TODO
-unique.remove("r")
-while (unique):
-    for each in unique:
+for perHere in unique: #what to do per here
+    print("perhere", perHere)
+    # if perHere == "r":
+    #     unique.remove("r")
+    #     continue
+    for each in unique: #finding max between here and rest of list
         diff = hm[each] - hm[here]
+        if diff <= 0:
+            diff += 6
+        print("diff", diff)
+        print(each)
+        print(here)
         if diff > currmax:
             currmax = diff
             nextDest = each
-    #before the next 
+        print("currmax", currmax)
+        print(nextDest)
+    #before the next here
     # remove next dest
-    # final += currmax + 6 * counter(example)[nextDest]
-    # here = nextDest
+    unique.remove(nextDest) #what if not there??? TODO
+    print("unique after remove", unique)
+    final += currmax + (6 * Counter(example)[nextDest])
+    here = nextDest
+    print("next here:", here)
+print("final unqiue", unique)
+print(final + 6 * Counter(example)[unique[0]])
 
 
 ## ORRRRR while getting new order multiply with counter value to get max distance at the same time
